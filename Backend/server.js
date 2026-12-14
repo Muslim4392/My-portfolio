@@ -20,10 +20,16 @@ app.use(express.json());
 const transporter = nodemailer.createTransport({
   service: "gmail",
   auth: {
-    user: "muslim439218@gmail.com",
-    pass: "tumhara-app-password" // Ye tumhara normal password nahi hai
+    user: process.env.EMAIL_USER,
+    pass: process.env.EMAIL_PASS , 
   }
 });
+
+
+
+
+
+
 
 
 
@@ -43,36 +49,49 @@ mongoose.connect(process.env.MONGO_URI)
 
 
 
-
-
-
-
-
-
-
 app.post("/api/contact", async (req, res) => {
   try {
-    const { name, phone, msg } = req.body;
-    await db.collection("messages").insertOne({ name, phone, msg, date: new Date() });
+    console.log("Message aaya:", req.body);
+    const { name, phone, email, msg, message } = req.body;
 
-    // Foran tumko Email bhej do
-    await transporter.sendMail({
-      from: "muslim@439218@gmail.com",
-      to: "muslim@439218@gmail.com",
-      subject: `Naya Message - ${name} ne bheja hai`,
-      text: `Naam: ${name}\nPhone: ${phone}\nMessage: ${msg}`
+    // Frontend se jo bhi naam aaye, sab ko pakar lo
+    const finalMsg = msg || message || "";
+    const finalPhone = phone || email || "";
+
+    const db = mongoose.connection.db;
+    await db.collection("messages").insertOne({
+      name,
+      phone: finalPhone,
+      msg: finalMsg,
+      date: new Date()
     });
+
+await transporter.sendMail({
+  from: process.env.EMAIL_USER,
+  to: process.env.EMAIL_USER,
+  subject: "New Message from - " + name + "-from portfolio ",
+  text: "Naam: " + name + " | Phone/Email: " + finalPhone + " | Message: " + finalMsg
+});
+
 
     res.json({ success: true });
   } catch (e) {
-    res.status(500).json({ success: false });
+    console.log("CONTACT ERROR:", e);
+    res.status(500).json({ success: false, error: e.message });
   }
 });
 
 
 
+  const PORT= process.env.PORT || 9000;
 
-app.listen(4000,()=>console.log("Server is running"));
+  app.listen(PORT,()=>console.log("Server is running"));
+
+
+ export default app;
+
+
+
 
 
 

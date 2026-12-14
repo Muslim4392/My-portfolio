@@ -5,8 +5,8 @@ function App() {
   const [skills, setSkills] = useState([]);
 
   useEffect(() => {
-    fetch("http://localhost:4000/api/projects").then(r=>r.json()).then(d=>setProjects(d)).catch(()=>{});
-    fetch("http://localhost:4000/api/skills").then(r=>r.json()).then(d=>setSkills(d)).catch(()=>{});
+    fetch("http://localhost:9000/api/projects").then(r=>r.json()).then(d=>setProjects(d)).catch(()=>{});
+    fetch("http://localhost:9000/api/skills").then(r=>r.json()).then(d=>setSkills(d)).catch(()=>{});
   }, []);
 
   // Agar backend se skills na aayen to ye dikhayega
@@ -27,10 +27,10 @@ function App() {
   const card = { background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.12)", borderRadius: "18px", padding: "22px" };
 
   return (
-    <div style={{ fontFamily: "'Segoe UI', sans-serif", background: "#070B14", color: "white", minHeight: "100vh" }}>
+    <div style={{ fontFamily: "'Segoe UI', sans-serif", background: "#070B14", color: "white", minHeight: "100vh", width: "100%",margin:"0",boxSizing:"border-box",overflowX:"hidden" }}>
       
       {/* NAVBAR */}
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "18px 5%", position: "sticky", top: 0, background: "rgba(7,11,20,0.85)", backdropFilter: "blur(10px)", zIndex: 10 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", top: "0", alignItems: "center", padding: "18px 50px",position:"fixed",left:"0",right:"0",background:"#070B14",zIndex:"1000",boxSizing:"border-box" }}>
         <b style={{ fontSize: "22px" }}>M<span style={{ color: "#00E5FF" }}>.</span>M</b>
         <div style={{ display: "flex", gap: "22px", fontSize: "14px", color: "#cbd5e1" }}>
           <a href="#about" style={{ color: "white", textDecoration: "none" }}>About</a>
@@ -45,7 +45,7 @@ function App() {
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", padding: "60px 5%", gap: "30px" }}>
         <div style={{ flex: "1", minWidth: "300px" }}>
           <span style={{ background: "#1e293b", color: "#00E5FF", padding: "7px 14px", borderRadius: "20px", fontSize: "13px" }}>● Available for Work</span>
-          <h1 style={{ fontSize: "52px", lineHeight: "1.1", margin: "20px 0 10px" }}>Hi, I'm a<br /><span style={{ background: "linear-gradient(90deg,#00E5FF,#7C3AED)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>M.Muslim</span></h1>
+          <h1 style={{ fontSize: "52px", lineHeight: "1.1", margin: "20px 0 10px",color:"white" }}>Hi, I'm a<br /><span style={{ background: "linear-gradient(90deg,#00E5FF,#7C3AED)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>M.Muslim</span></h1>
           <h3 style={{ color: "#cbd5e1", fontWeight: "normal" }}>MERN Stack Developer | Peshawar, Pakistan</h3>
           <p style={{ color: "#94a3b8", lineHeight: "1.6", maxWidth: "520px" }}>I build fast, modern and mobile-friendly websites. My work us to turn your idea into a beautiful live website.</p>
           <div style={{ display: "flex", gap: "12px", marginTop: "22px" }}>
@@ -127,7 +127,7 @@ function App() {
          <form onSubmit={async (e)=>{
   e.preventDefault();
   const f = new FormData(e.target);
-  const res = await fetch("http://localhost:4000/api/contact", {
+  const res = await fetch("http://localhost:9000/api/contact", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ name: f.get("name"), phone: f.get("phone"), msg: f.get("msg") })
