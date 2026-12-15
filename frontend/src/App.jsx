@@ -5,8 +5,8 @@ function App() {
   const [skills, setSkills] = useState([]);
 
   useEffect(() => {
-    fetch("https://my-portfolio-api.vercel.app/api/projects").then(r=>r.json()).then(d=>setProjects(d)).catch(()=>{});
-    fetch("https://my-portfolio-api.vercel.app/api/skills").then(r=>r.json()).then(d=>setSkills(d)).catch(()=>{});
+    fetch("https://my-portfolio-muslim4392.vercel/api/projects").then(r=>r.json()).then(d=>setProjects(d)).catch(()=>{});
+    fetch("https://my-portfolio-muslim4392.vercel/api/skills").then(r=>r.json()).then(d=>setSkills(d)).catch(()=>{});
   }, []);
 
   // Agar backend se skills na aayen to ye dikhayega
@@ -127,7 +127,7 @@ function App() {
          <form onSubmit={async (e)=>{
   e.preventDefault();
   const f = new FormData(e.target);
-  const res = await fetch("https://my-portfolio-api.vercel.app/api/contact", {
+  const res = await fetch("https://my-portfolio-muslim4392.vercel.app", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ name: f.get("name"), phone: f.get("phone"), msg: f.get("msg") })
